@@ -140,19 +140,31 @@
   </url>
   <url>
     <loc>https://quotecraft.nestmategroup.online/help/</loc>
-    <lastmod>2026-03-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://quotecraft.nestmategroup.online/about/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://quotecraft.nestmategroup.online/contact/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://quotecraft.nestmategroup.online/privacy/</loc>
-    <lastmod>2026-03-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://quotecraft.nestmategroup.online/terms/</loc>
-    <lastmod>2026-03-10</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

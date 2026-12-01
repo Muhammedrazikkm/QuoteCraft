@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { STARTER_TEMPLATES } from "@/lib/templates/definitions";
 import { SITE_CONFIG, generateFaqSchema } from "@/lib/seo/config";
-import { AdBanner } from "@/components/ads/AdBanner";
 import {
   PlusCircle,
   ArrowRight,
@@ -231,13 +230,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ADVERTISEMENT SLOT 1: Top Responsive Leaderboard */}
-        <section className="bg-slate-50/50 py-3 border-y border-slate-200/60 no-print">
-          <div className="w-full px-4 sm:px-6 lg:px-8">
-            <AdBanner slotId="home-top-leaderboard" format="leaderboard" />
-          </div>
-        </section>
-
         {/* CORE FEATURES SECTION */}
         <section className="py-20 bg-white border-y border-slate-200">
           <div className="w-full px-4 sm:px-6 lg:px-8">
@@ -384,13 +376,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ADVERTISEMENT SLOT 2: Mid-Content Fluid Banner */}
-        <section className="bg-white py-4 border-t border-slate-200/80 no-print">
-          <div className="w-full px-4 sm:px-6 lg:px-8">
-            <AdBanner slotId="home-mid-content" format="horizontal" />
-          </div>
-        </section>
-
         {/* HOW IT WORKS */}
         <section className="py-20 bg-white border-t border-slate-200">
           <div className="w-full px-4 sm:px-6 lg:px-8">
@@ -420,6 +405,120 @@ export default function HomePage() {
                   <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* COMMERCIAL QUOTING KNOWLEDGE & TAX GUIDE */}
+        <section className="py-20 bg-white border-t border-slate-200">
+          <div className="w-full px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="max-w-3xl text-left">
+              <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+                Commercial Standards &amp; Best Practices
+              </span>
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl mt-1">
+                Everything You Need to Know Before Sending a Business Quotation
+              </h2>
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                A clear, transparent quotation does more than list prices—it protects your profit margin,
+                sets enforceable payment milestones, and prevents misunderstandings with your buyer. Below is
+                a practical reference covering document types, tax calculations, and essential clauses.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Quotation vs Estimate vs Invoice */}
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8">
+                <h3 className="text-lg font-bold text-slate-900 mb-3">
+                  Quotation vs. Estimate vs. Invoice: Key Differences
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                  Businesses frequently confuse these three commercial documents, which can lead to billing
+                  disputes or tax reporting errors. Choosing the correct format ensures legal clarity across
+                  your sales cycle:
+                </p>
+                <div className="space-y-3 text-xs text-slate-700">
+                  <div className="rounded-xl bg-white p-4 border border-slate-200/80">
+                    <strong className="text-slate-900 block mb-1">1. Business Quotation (Fixed Price)</strong>
+                    <p className="text-slate-600 leading-relaxed">
+                      Issued before work begins when project specifications are finalized. Once accepted or
+                      signed by the client, a quotation locks in the quoted price and deliverables for a
+                      defined validity window (commonly 14 or 30 days).
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-white p-4 border border-slate-200/80">
+                    <strong className="text-slate-900 block mb-1">2. Cost Estimate (Approximate)</strong>
+                    <p className="text-slate-600 leading-relaxed">
+                      An educated projection used during early discovery when site variables or material
+                      quantities remain uncertain. Final billing may adjust based on actual hours or materials.
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-white p-4 border border-slate-200/80">
+                    <strong className="text-slate-900 block mb-1">3. Tax Invoice (Payment Request)</strong>
+                    <p className="text-slate-600 leading-relaxed">
+                      Issued after acceptance or milestone completion to formally request payment. Unlike a
+                      quotation, an invoice creates an official Accounts Receivable entry and triggers GST, VAT,
+                      or sales tax reporting obligations.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Tax & Compliance Tips */}
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-8">
+                <h3 className="text-lg font-bold text-slate-900 mb-3">
+                  GST, VAT &amp; Multi-Currency Tax Calculation Tips
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                  Presenting taxes transparently builds immediate trust with enterprise procurement teams and
+                  prevents unexpected deductions from your net revenue:
+                </p>
+                <ul className="space-y-3 text-xs text-slate-600 leading-relaxed">
+                  <li className="rounded-xl bg-white p-4 border border-slate-200/80">
+                    <strong className="text-slate-900 block mb-1">Apply Trade Discounts Before Tax</strong>
+                    Line-item or document-level discounts should be deducted from the gross item value before
+                    calculating GST, VAT, or Sales Tax so buyers are taxed strictly on the net consideration.
+                  </li>
+                  <li className="rounded-xl bg-white p-4 border border-slate-200/80">
+                    <strong className="text-slate-900 block mb-1">State Tax-Exclusive vs. Tax-Inclusive</strong>
+                    B2B proposals typically use tax-exclusive pricing (showing net rates plus a separate tax
+                    summary), whereas retail and consumer quotes often present tax-inclusive totals. Specify
+                    your mode clearly in the quote footer.
+                  </li>
+                  <li className="rounded-xl bg-white p-4 border border-slate-200/80">
+                    <strong className="text-slate-900 block mb-1">Include Registration IDs &amp; Validity</strong>
+                    Always display your GSTIN, VAT, or EIN registration number alongside a strict expiry date
+                    and bank remittance instructions so approved quotes convert rapidly into paid deposits.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-blue-100 bg-blue-50/60 p-6">
+              <div>
+                <h3 className="font-bold text-slate-900 text-base">
+                  Explore Deeper Commercial Guides &amp; Industry Playbooks
+                </h3>
+                <p className="text-xs text-slate-600 mt-1">
+                  Read step-by-step tutorials on numbering conventions, terms &amp; conditions clauses, and
+                  sector-specific quoting checklists.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/guides"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-800 hover:border-blue-300 transition"
+                >
+                  <span>Read All Guides</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-blue-600" />
+                </Link>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-800 hover:border-blue-300 transition"
+                >
+                  <span>About QuoteCraft</span>
+                </Link>
+              </div>
             </div>
           </div>
         </section>

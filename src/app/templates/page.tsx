@@ -1,186 +1,215 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { STARTER_TEMPLATES } from "@/lib/templates/definitions";
-import { TemplateCategory } from "@/types";
-import {
-  LayoutTemplate,
-  Search,
-  Filter,
-  CheckCircle,
-  ArrowRight,
-  Sparkles,
-  Layers,
-  Palette,
-  FileCheck,
-} from "lucide-react";
+import type { Metadata } from "next";
+import { TemplatesBrowser } from "@/components/templates/TemplatesBrowser";
+import { TEMPLATE_CATEGORIES_DATA } from "@/lib/seo/categoriesData";
+import { SITE_CONFIG, generateFaqSchema, generateBreadcrumbSchema } from "@/lib/seo/config";
+import { Sparkles, ArrowRight, CheckCircle2, FileText, Layers } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Free Business Quotation Templates (14+ Industry Designs) | QuoteCraft",
+  description:
+    "Browse 14+ professional quotation templates for corporate business, construction bids, IT services, software sprints, freelancers, interior design, and wholesale trade.",
+  openGraph: {
+    title: "Professional Quotation Templates Gallery | QuoteCraft",
+    description:
+      "Customize ready-made quotation formats with automated GST/VAT math, custom brand logos, and instant multi-page PDF export.",
+    url: `${SITE_CONFIG.domain}/templates`,
+  },
+};
+
+const templateFaqs = [
+  {
+    question: "Can I customize colors, typography, and columns in these quotation templates?",
+    answer:
+      "Yes. Every starter template can be customized inside QuoteCraft's Simple Form Editor or Visual Designer. You can change primary brand colors, upload your company logo, toggle SKU/tax columns, and switch fonts without losing any line-item data.",
+  },
+  {
+    question: "Which quotation presentation style should I choose?",
+    answer:
+      "Use Multi-Column Tables for detailed hardware, retail, or construction Bills of Quantities; use 2-Column Schedules or Package Cards for agency retainers and creative work; and use Milestone Timelines for staged software or renovation contracts.",
+  },
+  {
+    question: "Do these templates support GST, VAT, and multi-currency quotes?",
+    answer:
+      "Yes. All 14+ templates integrate with QuoteCraft's Decimal.js tax engine, supporting tax-inclusive and tax-exclusive GST/VAT rates as well as all major international ISO currencies.",
+  },
+  {
+    question: "Can I use these templates without creating an account?",
+    answer:
+      "Yes. Click 'Use This Template' on any card to open the editor immediately, populate your deliverables, and export a clean, watermark-free PDF.",
+  },
+];
 
 export default function TemplatesPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const faqSchema = generateFaqSchema(templateFaqs);
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", item: "/" },
+    { name: "Templates", item: "/templates" },
+  ]);
 
-  const categories = [
-    { id: "all", label: "All Templates" },
-    { id: "business", label: "Business & Corporate" },
-    { id: "construction", label: "Construction & Bids" },
-    { id: "it-services", label: "IT & Infrastructure" },
-    { id: "software", label: "Software & Web Dev" },
-    { id: "freelance", label: "Freelance & Creative" },
-    { id: "interior-design", label: "Interior Design" },
-    { id: "retail", label: "Retail & Wholesale" },
-    { id: "manufacturing", label: "Industrial & Mfg" },
-    { id: "event", label: "Event Management" },
-    { id: "international", label: "International Trade" },
-  ];
-
-  const filteredTemplates = STARTER_TEMPLATES.filter((template) => {
-    const matchCategory =
-      selectedCategory === "all" ||
-      template.category === selectedCategory ||
-      (selectedCategory === "business" &&
-        (template.category === "corporate" ||
-          template.category === "formal" ||
-          template.category === "consulting"));
-
-    const matchSearch =
-      template.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      template.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      template.category.toLowerCase().includes(searchQuery.toLowerCase());
-
-    return matchCategory && matchSearch;
-  });
+  const categoryLinks = Object.values(TEMPLATE_CATEGORIES_DATA);
 
   return (
-    <div className="w-full px-4 py-12 sm:px-6 lg:px-8">
-      {/* Hero Heading */}
-      <div className="text-left max-w-3xl mb-12">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 mb-3 border border-blue-200">
-          <Sparkles className="h-3.5 w-3.5" />
-          14+ Industry-Tested Design Templates
-        </span>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Professional Quotation Templates
-        </h1>
-        <p className="mt-3 text-base text-slate-600 leading-relaxed">
-          Select from beautifully engineered quotation designs crafted for corporate procurement,
-          creative studios, technical contractors, and global commerce. Every template is 100% customizable.
-        </p>
-      </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
 
-      {/* Filter and Search Bar */}
-      <div className="mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        {/* Category Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-2 md:pb-0">
-          {categories.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setSelectedCategory(c.id)}
-              className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition ${
-                selectedCategory === c.id
-                  ? "bg-blue-600 text-white shadow-xs"
-                  : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-              }`}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
+      <div className="w-full px-4 py-12 sm:px-6 lg:px-8 space-y-16">
+        {/* Hero Heading */}
+        <header className="text-left max-w-3xl">
+          <nav className="mb-6 flex items-center gap-2 text-xs text-slate-500">
+            <Link href="/" className="hover:text-blue-600 transition">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="font-semibold text-slate-800">Templates</span>
+          </nav>
 
-        {/* Search */}
-        <div className="relative w-full md:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search templates..."
-            className="w-full rounded-xl border border-slate-200 bg-white pl-9 pr-4 py-1.5 text-xs focus:border-blue-500 focus:outline-none"
-          />
-        </div>
-      </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 mb-3 border border-blue-200">
+            <Sparkles className="h-3.5 w-3.5" />
+            14+ Industry-Tested Design Templates
+          </span>
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Professional Quotation Templates
+          </h1>
+          <p className="mt-3 text-base text-slate-600 leading-relaxed">
+            Select from beautifully engineered quotation designs crafted for corporate procurement,
+            creative studios, technical contractors, and global commerce. Every template supports
+            automated GST/VAT calculations, custom company logos, and instant PDF generation.
+          </p>
+        </header>
 
-      {/* Templates Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {filteredTemplates.map((template) => (
-          <div
-            key={template.id}
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs hover:border-slate-300 hover:shadow-lg transition overflow-hidden"
-          >
-            {/* Visual Header Mockup */}
-            <div
-              className="h-32 -mx-5 -mt-5 mb-4 p-4 flex flex-col justify-between rounded-t-2xl text-white transition-transform group-hover:scale-[1.01]"
-              style={{
-                background: `linear-gradient(135deg, ${template.primaryColor} 0%, ${template.secondaryColor} 100%)`,
-              }}
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-wider font-semibold opacity-90">
-                  {template.category}
-                </span>
-                <span className="rounded bg-white/20 backdrop-blur px-2 py-0.5 text-[10px] font-bold">
-                  {template.pageSize}
-                </span>
-              </div>
-              <div>
-                <h4 className="font-bold text-lg leading-tight">{template.name}</h4>
-                <p className="text-[11px] opacity-80">{template.fontFamily} Typography</p>
-              </div>
-            </div>
+        {/* Interactive Filter & Template Cards */}
+        <section>
+          <TemplatesBrowser />
+        </section>
 
-            {/* Template Details */}
-            <div className="flex-1">
-              <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                {template.description}
-              </p>
-
-              <div className="space-y-1.5 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
-                <div className="flex justify-between">
-                  <span>Header Architecture:</span>
-                  <span className="font-medium text-slate-700 capitalize">
-                    {template.headerLayout.replace("-", " ")}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Table Structure:</span>
-                  <span className="font-medium text-slate-700 capitalize">
-                    {template.tableLayout.replace("-", " ")}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span>Color Harmony:</span>
-                  <div className="flex items-center gap-1">
-                    <span
-                      className="h-3 w-3 rounded-full border border-white shadow-xs"
-                      style={{ backgroundColor: template.primaryColor }}
-                    />
-                    <span
-                      className="h-3 w-3 rounded-full border border-white shadow-xs"
-                      style={{ backgroundColor: template.secondaryColor }}
-                    />
-                    <span
-                      className="h-3 w-3 rounded-full border border-white shadow-xs"
-                      style={{ backgroundColor: template.accentColor }}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+        {/* Dedicated Industry Category Directory */}
+        <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+              Specialized Playbooks
+            </span>
+            <h2 className="text-2xl font-bold text-slate-900 mt-1">
+              Explore Industry-Specific Quotation Guides &amp; Templates
+            </h2>
+            <p className="text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
+              Each industry follows distinct commercial practices—from construction retainage clauses
+              to software IP transfer terms. Open a dedicated sector guide below to review required
+              fields and sample line-item rates:
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {categoryLinks.map((cat) => (
               <Link
-                href={`/editor?template=${template.id}`}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-blue-700 transition"
+                key={cat.slug}
+                href={`/templates/${cat.slug}`}
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 hover:border-blue-300 hover:bg-white transition flex flex-col justify-between gap-2"
               >
-                <span>Use This Template</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <div>
+                  <span className="font-bold text-slate-900 text-sm block">{cat.name}</span>
+                  <span className="text-xs text-slate-500 line-clamp-2 mt-1">
+                    {cat.heroDescription}
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 pt-1">
+                  <span>View Industry Guide</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
               </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Editorial Guide: How to Choose & Format a Quotation Template */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
+            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <Layers className="h-5 w-5 text-blue-600" />
+              <span>How to Choose the Right Quotation Structure</span>
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              The visual structure of your quotation influences how quickly a prospect understands your
+              value and approves your budget. Matching your layout to your engagement model avoids
+              confusion:
+            </p>
+            <ul className="space-y-3 text-xs text-slate-600 leading-relaxed">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-slate-900">Multi-Column Itemized Tables:</strong> Best for
+                  construction contractors, hardware resellers, and wholesale distributors quoting exact
+                  quantities, SKU codes, unit rates, and per-line GST or VAT percentages.
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-slate-900">2-Column Schedules &amp; Package Cards:</strong> Ideal
+                  for creative agencies, freelancers, and consultants selling bundled retainers or fixed
+                  deliverable packages without exposing raw hourly breakdowns.
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-slate-900">Milestone Timelines &amp; Lump Sum:</strong>{" "}
+                  Designed for agile software builds, interior renovations, and turnkey advisory engagements
+                  billed across clear stage gates.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
+            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <FileText className="h-5 w-5 text-indigo-600" />
+              <span>Tax Compliance, Validity &amp; Quotation vs. Invoice Rules</span>
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Every commercial template should clearly distinguish pre-sale pricing offers from
+              post-delivery accounting records:
+            </p>
+            <div className="space-y-3 text-xs text-slate-600 leading-relaxed">
+              <p>
+                <strong className="text-slate-900">1. Clear Validity Dates:</strong> Commodity prices,
+                developer availability, and currency exchange rates fluctuate. Always include a 14-day or
+                30-day expiry window so clients cannot enforce outdated rates months later.
+              </p>
+              <p>
+                <strong className="text-slate-900">2. Transparent Tax Treatment:</strong> State whether unit
+                prices exclude or include GST, VAT, or local sales tax, and display your registered Tax ID
+                alongside itemized tax summaries to accelerate enterprise AP onboarding.
+              </p>
+              <p>
+                <strong className="text-slate-900">3. Separate Numbering Sequences:</strong> Track quotes
+                with prefixes such as <code>QT-2026-001</code> and reserve invoice prefixes like{" "}
+                <code>INV-2026-001</code> strictly for accepted payment requests.
+              </p>
             </div>
           </div>
-        ))}
+        </section>
+
+        {/* FAQs */}
+        <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-xs">
+          <h2 className="text-2xl font-bold text-slate-900 mb-6">Template Gallery FAQs</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {templateFaqs.map((faq, idx) => (
+              <div key={idx} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-5">
+                <h3 className="font-bold text-slate-900 text-sm mb-1.5">{faq.question}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
-    </div>
+    </>
   );
 }
-

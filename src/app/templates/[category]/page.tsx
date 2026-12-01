@@ -5,15 +5,16 @@ import type { Metadata } from "next";
 import { TEMPLATE_CATEGORIES_DATA } from "@/lib/seo/categoriesData";
 import { generateFaqSchema, generateBreadcrumbSchema, SITE_CONFIG } from "@/lib/seo/config";
 import {
-  FileText,
   CheckCircle2,
   ArrowRight,
   ShieldCheck,
-  Star,
   Sparkles,
   HelpCircle,
   Briefcase,
   Layers,
+  Calculator,
+  FileText,
+  BookOpen,
 } from "lucide-react";
 
 interface Props {
@@ -56,6 +57,10 @@ export default function CategoryTemplatePage({ params }: Props) {
     { name: data.name, item: `/templates/${data.slug}` },
   ]);
 
+  const otherCategories = Object.values(TEMPLATE_CATEGORIES_DATA)
+    .filter((cat) => cat.slug !== data.slug)
+    .slice(0, 4);
+
   return (
     <>
       <script
@@ -67,9 +72,9 @@ export default function CategoryTemplatePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <div className="w-full px-4 py-12 sm:px-6 lg:px-8">
+      <div className="w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
         {/* Breadcrumb Navigation */}
-        <nav className="mb-6 flex items-center gap-2 text-xs text-slate-500">
+        <nav className="flex items-center gap-2 text-xs text-slate-500">
           <Link href="/" className="hover:text-blue-600 transition">
             Home
           </Link>
@@ -82,7 +87,7 @@ export default function CategoryTemplatePage({ params }: Props) {
         </nav>
 
         {/* Hero Section */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 shadow-xs mb-12">
+        <header className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-12 shadow-xs">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 mb-4 border border-blue-200">
               <Sparkles className="h-3.5 w-3.5" />
@@ -91,9 +96,7 @@ export default function CategoryTemplatePage({ params }: Props) {
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               {data.heading}
             </h1>
-            <p className="mt-4 text-base text-slate-600 leading-relaxed">
-              {data.heroDescription}
-            </p>
+            <p className="mt-4 text-base text-slate-600 leading-relaxed">{data.heroDescription}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
@@ -109,18 +112,16 @@ export default function CategoryTemplatePage({ params }: Props) {
               </div>
             </div>
           </div>
-        </div>
+        </header>
 
-        {/* Industry Overview & Key Fields */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        {/* Industry Overview & Key Fields + Sample Rates */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
             <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
               <Briefcase className="h-5 w-5 text-blue-600" />
-              <span>Industry Scope & Purpose</span>
+              <span>Industry Scope &amp; Purpose</span>
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed mb-6">
-              {data.industryOverview}
-            </p>
+            <p className="text-sm text-slate-600 leading-relaxed mb-6">{data.industryOverview}</p>
 
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
               Essential Fields Included
@@ -135,7 +136,7 @@ export default function CategoryTemplatePage({ params }: Props) {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
             <h2 className="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
               <Layers className="h-5 w-5 text-indigo-600" />
               <span>Professional Quoting Best Practices</span>
@@ -152,24 +153,86 @@ export default function CategoryTemplatePage({ params }: Props) {
             </ul>
 
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
-              Sample Deliverables & Rates
+              Sample Deliverables &amp; Reference Rates
             </h3>
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {data.sampleItems.map((item, idx) => (
-                <div key={idx} className="flex justify-between items-center rounded-lg bg-slate-50 p-2.5 text-xs">
+                <div
+                  key={idx}
+                  className="flex justify-between items-start gap-4 rounded-xl bg-slate-50 p-3 text-xs border border-slate-100"
+                >
                   <div>
                     <span className="font-bold text-slate-900 block">{item.name}</span>
-                    <span className="text-slate-500">{item.description}</span>
+                    <span className="text-slate-500 leading-relaxed block mt-0.5">
+                      {item.description}
+                    </span>
                   </div>
-                  <span className="font-mono font-bold text-blue-600">{item.rate}</span>
+                  <span className="font-mono font-bold text-blue-600 shrink-0">{item.rate}</span>
                 </div>
               ))}
             </div>
           </div>
-        </div>
+        </section>
+
+        {/* Step-by-Step Guide for This Industry */}
+        <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+              How to Build Your Quote
+            </span>
+            <h2 className="text-2xl font-extrabold text-slate-900 mt-1">
+              Step-by-Step Guide for {data.name} Quotations
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {data.stepByStepGuide.map((step, idx) => (
+              <div key={idx} className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+                <span className="font-mono text-xs font-bold text-blue-600 block mb-1">
+                  STEP 0{idx + 1}
+                </span>
+                <h3 className="font-bold text-slate-900 text-sm mb-1.5">{step.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{step.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Tax Tips & Quotation vs Invoice Guidance */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-3">
+            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <Calculator className="h-5 w-5 text-emerald-600" />
+              <span>GST, VAT &amp; Tax Compliance Guidance</span>
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">{data.taxAndComplianceTips}</p>
+            <Link
+              href="/guides/how-to-calculate-tax-in-quotation"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 pt-1"
+            >
+              <span>Read complete tax calculation formula guide</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-3">
+            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <FileText className="h-5 w-5 text-indigo-600" />
+              <span>Quotation vs. Invoice &amp; Estimate Workflow</span>
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">{data.quotationVsInvoiceNote}</p>
+            <Link
+              href="/guides/quotation-vs-invoice"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 pt-1"
+            >
+              <span>Compare quotations vs. invoices in detail</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </section>
 
         {/* FAQs */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">
+        <section className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">
           <h2 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
             <HelpCircle className="h-5 w-5 text-blue-600" />
             <span>Frequently Asked Questions</span>
@@ -182,9 +245,33 @@ export default function CategoryTemplatePage({ params }: Props) {
               </div>
             ))}
           </div>
-        </div>
+        </section>
+
+        {/* Related Templates & Guides */}
+        <section className="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 sm:p-8 space-y-4">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <BookOpen className="h-4 w-4 text-blue-600" />
+              <span>Explore More Industry Quotation Templates</span>
+            </h2>
+            <Link href="/templates" className="text-xs font-semibold text-blue-600 hover:underline">
+              All Templates →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {otherCategories.map((cat) => (
+              <Link
+                key={cat.slug}
+                href={`/templates/${cat.slug}`}
+                className="rounded-xl border border-slate-200 bg-white p-3.5 hover:border-blue-300 transition text-xs"
+              >
+                <span className="font-bold text-slate-900 block">{cat.name}</span>
+                <span className="text-slate-500 line-clamp-2 mt-0.5">{cat.heroDescription}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </>
   );
 }
-

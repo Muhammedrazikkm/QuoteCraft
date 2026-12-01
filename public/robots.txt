@@ -5,6 +5,7 @@ Disallow: /my-quotations/
 Disallow: /settings/
 Disallow: /customers/
 Disallow: /items/
+Disallow: /templates/designer/
 
 Sitemap: https://quotecraft.nestmategroup.online/sitemap.xml
 
